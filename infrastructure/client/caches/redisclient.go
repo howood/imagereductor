@@ -154,7 +154,7 @@ func createNewConnect(ctx context.Context, redisdb int, connectionkey int) error
 		// Optional: custom CA certificate
 		if caCertPath := os.Getenv("REDISTLS_CA_CERT"); caCertPath != "" {
 			cleanCertPath := filepath.Clean(caCertPath)
-			caCert, err := os.ReadFile(cleanCertPath)
+			caCert, err := os.ReadFile(cleanCertPath) //nolint:gosec // path is operator-configured via REDISTLS_CA_CERT, not user input
 			if err != nil {
 				log.Warn(ctx, "Failed to read CA certificate: "+err.Error())
 			} else {
