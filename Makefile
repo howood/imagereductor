@@ -4,7 +4,7 @@ update:
 	go mod tidy
 
 upgrade:
-	go get -u ./...
+	go get -u -t ./...
 
 install:
 	cd /go/src/github.com/howood/imagereductor/imagereductor && go install
