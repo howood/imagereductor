@@ -19,7 +19,7 @@ func setupMinIO(t *testing.T) *cloudstorages.S3Instance {
 
 	ctx := t.Context()
 
-	container, err := minio.Run(ctx, "quay.io/minio/minio:RELEASE.2024-01-16T16-07-38Z",
+	container, err := minio.Run(ctx, "pgsty/minio:RELEASE.2026-08-04T00-00-00Z",
 		minio.WithUsername("minioadmin"),
 		minio.WithPassword("minioadmin"),
 	)
